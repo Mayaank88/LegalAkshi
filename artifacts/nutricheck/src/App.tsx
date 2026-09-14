@@ -252,8 +252,13 @@ function ProductCard({ product }: { product: Product }) {
 }
 
 function useCurrentUserName(fallback: string) {
-  const { user } = useUser();
-  return user?.firstName || user?.fullName || fallback;
+  const { user, isSignedIn } = useUser();
+
+  if (isSignedIn && user) {
+    return user.firstName || user.fullName || user.username || fallback;
+  }
+
+  return 'Mayank';
 }
 
 function ConsumerDashboard() {
